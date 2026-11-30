@@ -12,25 +12,34 @@ const IMAGE_EXTENSIONS = new Set([
 
 const DEFAULT_REPOSITORY = 'vabe44/31f5d518-epzl-cdn'
 const DEFAULT_VERSION = 'main'
-const DEFAULT_CONCURRENCY = 8
+const DEFAULT_CONCURRENCY = 2
 const DEFAULT_ATTEMPTS = 5
 const DEFAULT_TIMEOUT_MS = 60_000
 const DEFAULT_BASE_DELAY_MS = 3_000
 const DEFAULT_MAX_DELAY_MS = 30_000
+const DEFAULT_MIN_INTERVAL_MS = 500
 
 const repository = process.env.JSDELIVR_REPO || DEFAULT_REPOSITORY
 const version = process.env.JSDELIVR_VERSION || DEFAULT_VERSION
+const baseUrl = (process.env.JSDELIVR_BASE_URL || 'https://cdn.jsdelivr.net/gh').replace(/\/$/, '')
 const concurrency = readPositiveInteger('WARM_CONCURRENCY', DEFAULT_CONCURRENCY)
 const attempts = readPositiveInteger('WARM_ATTEMPTS', DEFAULT_ATTEMPTS)
 const timeoutMs = readPositiveInteger('WARM_TIMEOUT_MS', DEFAULT_TIMEOUT_MS)
 const baseDelayMs = readPositiveInteger('WARM_BASE_DELAY_MS', DEFAULT_BASE_DELAY_MS)
 const maxDelayMs = readPositiveInteger('WARM_MAX_DELAY_MS', DEFAULT_MAX_DELAY_MS)
+const minIntervalMs = readNonNegativeInteger('WARM_MIN_INTERVAL_MS', DEFAULT_MIN_INTERVAL_MS)
 const dryRun = process.argv.includes('--dry-run') || process.env.WARM_DRY_RUN === '1'
 const mode = process.env.WARM_MODE || 'unknown'
+let nextRequestAt = 0
 
 function readPositiveInteger(name, fallback) {
   const value = Number.parseInt(process.env[name] || '', 10)
   return Number.isInteger(value) && value > 0 ? value : fallback
+}
+
+function readNonNegativeInteger(name, fallback) {
+  const value = Number.parseInt(process.env[name] || '', 10)
+  return Number.isInteger(value) && value >= 0 ? value : fallback
 }
 
 function normalizePath(value) {
@@ -52,7 +61,7 @@ function parseInput(rawInput) {
 
 function buildUrl(filePath) {
   const encodedPath = filePath.split('/').map((segment) => encodeURIComponent(segment)).join('/')
-  return `https://cdn.jsdelivr.net/gh/${repository}@${encodeURIComponent(version)}/${encodedPath}`
+  return `${baseUrl}/${repository}@${encodeURIComponent(version)}/${encodedPath}`
 }
 
 function sleep(delayMs) {
@@ -67,7 +76,42 @@ async function readStdin() {
   return Buffer.concat(chunks).toString('utf8')
 }
 
+function parseRetryAfter(header) {
+  if (!header) {
+    return 0
+  }
+
+  const seconds = Number(header)
+  if (Number.isFinite(seconds)) {
+    return Math.max(0, Math.ceil(seconds * 1000))
+  }
+
+  const timestamp = Date.parse(header)
+  return Number.isNaN(timestamp) ? 0 : Math.max(0, timestamp - Date.now())
+}
+
+class HttpResponseError extends Error {
+  constructor(response) {
+    super(`HTTP ${response.status} ${response.statusText}`)
+    this.name = 'HttpResponseError'
+    this.retryAfterMs = parseRetryAfter(response.headers.get('retry-after'))
+    this.status = response.status
+  }
+}
+
+async function waitForRequestSlot() {
+  const now = Date.now()
+  const requestAt = Math.max(now, nextRequestAt)
+  nextRequestAt = requestAt + minIntervalMs
+
+  if (requestAt > now) {
+    await sleep(requestAt - now)
+  }
+}
+
 async function fetchImage(filePath) {
+  await waitForRequestSlot()
+
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), timeoutMs)
 
@@ -82,7 +126,7 @@ async function fetchImage(filePath) {
     })
 
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status} ${response.statusText}`)
+      throw new HttpResponseError(response)
     }
 
     // Consume the response body so the CDN request fully completes.
@@ -104,9 +148,11 @@ async function warmWithRetries(filePath) {
 
       if (attempt < attempts) {
         const exponentialDelay = Math.min(maxDelayMs, baseDelayMs * (2 ** (attempt - 1)))
+        const retryAfterMs = error instanceof HttpResponseError ? error.retryAfterMs : 0
         const jitter = Math.floor(Math.random() * 500)
-        console.log(`[retry] ${filePath}: ${lastError}; retrying in ${exponentialDelay + jitter}ms`)
-        await sleep(exponentialDelay + jitter)
+        const retryDelay = Math.max(exponentialDelay, retryAfterMs) + jitter
+        console.log(`[retry] ${filePath}: ${lastError}; retrying in ${retryDelay}ms`)
+        await sleep(retryDelay)
       }
     }
   }
@@ -161,6 +207,8 @@ async function writeSummary({ failures, filePaths }) {
     `- Requested: ${filePaths.length}`,
     `- Succeeded: ${succeeded}`,
     `- Failed: ${failures.length}`,
+    `- Concurrency: ${concurrency}`,
+    `- Minimum request interval: ${minIntervalMs}ms`,
   ]
 
   if (failures.length > 0) {

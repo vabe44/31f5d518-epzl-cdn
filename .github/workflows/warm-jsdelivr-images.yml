@@ -59,8 +59,9 @@ jobs:
           JSDELIVR_VERSION: main
           WARM_ATTEMPTS: 5
           WARM_BASE_DELAY_MS: 3000
-          WARM_CONCURRENCY: 8
+          WARM_CONCURRENCY: 2
           WARM_MAX_DELAY_MS: 30000
+          WARM_MIN_INTERVAL_MS: 500
           WARM_MODE: ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'push' }}
           WARM_TIMEOUT_MS: 60000
         shell: bash
