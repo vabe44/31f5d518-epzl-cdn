@@ -1,4 +1,5 @@
-import { appendFile } from 'node:fs/promises'
+import { appendFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 
 const IMAGE_EXTENSIONS = new Set([
   '.avif',
@@ -12,12 +13,15 @@ const IMAGE_EXTENSIONS = new Set([
 
 const DEFAULT_REPOSITORY = 'vabe44/31f5d518-epzl-cdn'
 const DEFAULT_VERSION = 'main'
-const DEFAULT_CONCURRENCY = 2
+const DEFAULT_CONCURRENCY = 1
 const DEFAULT_ATTEMPTS = 5
 const DEFAULT_TIMEOUT_MS = 60_000
 const DEFAULT_BASE_DELAY_MS = 3_000
 const DEFAULT_MAX_DELAY_MS = 30_000
-const DEFAULT_MIN_INTERVAL_MS = 500
+const DEFAULT_MIN_INTERVAL_MS = 10_000
+const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 3 * 60_000
+const DEFAULT_RATE_LIMIT_SECOND_COOLDOWN_MS = 5 * 60_000
+const DEFAULT_RATE_LIMIT_RETRIES = 2
 
 const repository = process.env.JSDELIVR_REPO || DEFAULT_REPOSITORY
 const version = process.env.JSDELIVR_VERSION || DEFAULT_VERSION
@@ -28,8 +32,13 @@ const timeoutMs = readPositiveInteger('WARM_TIMEOUT_MS', DEFAULT_TIMEOUT_MS)
 const baseDelayMs = readPositiveInteger('WARM_BASE_DELAY_MS', DEFAULT_BASE_DELAY_MS)
 const maxDelayMs = readPositiveInteger('WARM_MAX_DELAY_MS', DEFAULT_MAX_DELAY_MS)
 const minIntervalMs = readNonNegativeInteger('WARM_MIN_INTERVAL_MS', DEFAULT_MIN_INTERVAL_MS)
+const rateLimitCooldownMs = readNonNegativeInteger('WARM_RATE_LIMIT_COOLDOWN_MS', DEFAULT_RATE_LIMIT_COOLDOWN_MS)
+const rateLimitSecondCooldownMs = readNonNegativeInteger('WARM_RATE_LIMIT_SECOND_COOLDOWN_MS', DEFAULT_RATE_LIMIT_SECOND_COOLDOWN_MS)
+const rateLimitRetries = readNonNegativeInteger('WARM_RATE_LIMIT_RETRIES', DEFAULT_RATE_LIMIT_RETRIES)
 const dryRun = process.argv.includes('--dry-run') || process.env.WARM_DRY_RUN === '1'
 const mode = process.env.WARM_MODE || 'unknown'
+const stateFile = process.env.WARM_STATE_FILE || ''
+const stopOnRateLimit = process.env.WARM_STOP_ON_RATE_LIMIT === '1'
 let nextRequestAt = 0
 
 function readPositiveInteger(name, fallback) {
@@ -68,6 +77,27 @@ function sleep(delayMs) {
   return new Promise((resolve) => setTimeout(resolve, delayMs))
 }
 
+function formatDuration(delayMs) {
+  if (delayMs < 60_000) {
+    return `${(delayMs / 1_000).toFixed(1)} second(s)`
+  }
+  return `${(delayMs / 60_000).toFixed(1)} minute(s)`
+}
+
+async function sleepWithProgress(delayMs, message) {
+  let remainingMs = delayMs
+
+  while (remainingMs > 0) {
+    const chunkMs = Math.min(remainingMs, 60_000)
+    await sleep(chunkMs)
+    remainingMs -= chunkMs
+
+    if (remainingMs > 0) {
+      console.log(`[cooldown] ${message}; about ${formatDuration(remainingMs)} remaining`)
+    }
+  }
+}
+
 async function readStdin() {
   const chunks = []
   for await (const chunk of process.stdin) {
@@ -88,6 +118,54 @@ function parseRetryAfter(header) {
 
   const timestamp = Date.parse(header)
   return Number.isNaN(timestamp) ? 0 : Math.max(0, timestamp - Date.now())
+}
+
+function getRateLimitCooldownMs(level) {
+  return level <= 1 ? rateLimitCooldownMs : rateLimitSecondCooldownMs
+}
+
+async function loadState(filePaths) {
+  const state = {
+    version: 1,
+    repository,
+    jsdelivrVersion: version,
+    updatedAt: new Date().toISOString(),
+    files: {},
+  }
+
+  if (stateFile) {
+    try {
+      const saved = JSON.parse(await readFile(stateFile, 'utf8'))
+      if (saved && typeof saved === 'object' && saved.files && typeof saved.files === 'object') {
+        Object.assign(state, saved)
+      }
+    } catch (error) {
+      if (error?.code !== 'ENOENT') {
+        throw error
+      }
+    }
+  }
+
+  for (const filePath of filePaths) {
+    state.files[filePath] = {
+      ...(state.files[filePath] || {}),
+      status: 'pending',
+    }
+  }
+
+  return state
+}
+
+async function saveState(state) {
+  if (!stateFile) {
+    return
+  }
+
+  state.updatedAt = new Date().toISOString()
+  await mkdir(dirname(stateFile), { recursive: true })
+  const temporaryFile = `${stateFile}.${process.pid}.tmp`
+  await writeFile(temporaryFile, `${JSON.stringify(state, null, 2)}\n`, 'utf8')
+  await rename(temporaryFile, stateFile)
 }
 
 class HttpResponseError extends Error {
@@ -131,23 +209,102 @@ async function fetchImage(filePath) {
 
     // Consume the response body so the CDN request fully completes.
     await response.arrayBuffer()
+    return {
+      cacheStatus: response.headers.get('x-cache') || response.headers.get('cf-cache-status') || '',
+      servedBy: response.headers.get('x-served-by') || '',
+      status: response.status,
+    }
   } finally {
     clearTimeout(timeout)
   }
 }
 
-async function warmWithRetries(filePath) {
-  let lastError
+async function waitForSavedRetry(filePath, stateEntry) {
+  if (stopOnRateLimit || !stateEntry?.nextRetryAt) {
+    return
+  }
 
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+  const retryAt = Date.parse(stateEntry.nextRetryAt)
+  if (!Number.isFinite(retryAt) || retryAt <= Date.now()) {
+    return
+  }
+
+  const delayMs = retryAt - Date.now()
+  console.log(`[cooldown] ${filePath} is deferred until ${new Date(retryAt).toISOString()}`)
+  await sleepWithProgress(delayMs, `${filePath} retry window`)
+}
+
+async function warmWithRetries(filePath, stateEntry, onRateLimit) {
+  let lastError
+  let requestCount = 0
+  let normalAttempt = 0
+  let rateLimitAttempt = 0
+
+  await waitForSavedRetry(filePath, stateEntry)
+
+  while (normalAttempt < attempts) {
+    requestCount += 1
+
     try {
-      await fetchImage(filePath)
-      return { attempts: attempt, filePath, ok: true }
+      const response = await fetchImage(filePath)
+      return {
+        attempts: requestCount,
+        cooldownLevel: 0,
+        filePath,
+        nextRetryAt: null,
+        ok: true,
+        rateLimited: false,
+        ...response,
+      }
     } catch (error) {
       lastError = error instanceof Error ? error.message : String(error)
 
-      if (attempt < attempts) {
-        const exponentialDelay = Math.min(maxDelayMs, baseDelayMs * (2 ** (attempt - 1)))
+      if (error instanceof HttpResponseError && [403, 429].includes(error.status)) {
+        const nextCooldownLevel = rateLimitAttempt + 1
+        const cooldownMs = Math.max(getRateLimitCooldownMs(nextCooldownLevel), error.retryAfterMs || 0)
+        const nextRetryAt = new Date(Date.now() + cooldownMs).toISOString()
+
+        if (stopOnRateLimit || nextCooldownLevel > rateLimitRetries) {
+          await onRateLimit({
+            attempts: requestCount,
+            cooldownLevel: nextCooldownLevel,
+            error: lastError,
+            filePath,
+            nextRetryAt,
+            retryAfterMs: error.retryAfterMs,
+            status: error.status,
+          })
+          return {
+            attempts: requestCount,
+            cooldownLevel: nextCooldownLevel,
+            error: lastError,
+            filePath,
+            nextRetryAt,
+            ok: false,
+            rateLimited: true,
+            retryAfterMs: error.retryAfterMs,
+            status: error.status,
+          }
+        }
+
+        rateLimitAttempt = nextCooldownLevel
+        await onRateLimit({
+          attempts: requestCount,
+          cooldownLevel: rateLimitAttempt,
+          error: lastError,
+          filePath,
+          nextRetryAt,
+          retryAfterMs: error.retryAfterMs,
+          status: error.status,
+        })
+        console.log(`[cooldown] ${filePath}: ${lastError}; waiting ${formatDuration(cooldownMs)} before retry ${rateLimitAttempt}/${rateLimitRetries}`)
+        await sleepWithProgress(cooldownMs, `${filePath} rate-limit cooldown`)
+        continue
+      }
+
+      normalAttempt += 1
+      if (normalAttempt < attempts) {
+        const exponentialDelay = Math.min(maxDelayMs, baseDelayMs * (2 ** (normalAttempt - 1)))
         const retryAfterMs = error instanceof HttpResponseError ? error.retryAfterMs : 0
         const jitter = Math.floor(Math.random() * 500)
         const retryDelay = Math.max(exponentialDelay, retryAfterMs) + jitter
@@ -157,17 +314,39 @@ async function warmWithRetries(filePath) {
     }
   }
 
-  return { attempts, error: lastError, filePath, ok: false }
+  return {
+    attempts: requestCount,
+    cooldownLevel: 0,
+    error: lastError,
+    filePath,
+    nextRetryAt: null,
+    ok: false,
+    rateLimited: false,
+  }
 }
 
 async function warmImages(filePaths) {
+  const state = await loadState(filePaths)
+  await saveState(state)
+
   let nextIndex = 0
   let completed = 0
   const failures = []
+  let stopReason = null
   const workerCount = Math.min(concurrency, filePaths.length)
+  let stateWrite = Promise.resolve()
+
+  function persistState() {
+    stateWrite = stateWrite.then(() => saveState(state))
+    return stateWrite
+  }
 
   async function worker() {
     while (true) {
+      if (stopReason) {
+        return
+      }
+
       const index = nextIndex
       nextIndex += 1
 
@@ -175,12 +354,47 @@ async function warmImages(filePaths) {
         return
       }
 
-      const result = await warmWithRetries(filePaths[index])
+      const filePath = filePaths[index]
+      const onRateLimit = async (rateLimitResult) => {
+        state.files[filePath] = {
+          ...(state.files[filePath] || {}),
+          attempts: rateLimitResult.attempts,
+          cooldownLevel: rateLimitResult.cooldownLevel,
+          httpStatus: rateLimitResult.status,
+          lastAttemptAt: new Date().toISOString(),
+          lastError: rateLimitResult.error,
+          nextRetryAt: rateLimitResult.nextRetryAt,
+          retryAfterMs: rateLimitResult.retryAfterMs || 0,
+          status: 'rate-limited',
+        }
+        await persistState()
+      }
+      const result = await warmWithRetries(filePath, state.files[filePath], onRateLimit)
       completed += 1
+
+      state.files[result.filePath] = {
+        attempts: result.attempts,
+        cacheStatus: result.cacheStatus || '',
+        cooldownLevel: result.cooldownLevel || 0,
+        lastAttemptAt: new Date().toISOString(),
+        lastError: result.error || '',
+        nextRetryAt: result.nextRetryAt || null,
+        retryAfterMs: result.retryAfterMs || 0,
+        servedBy: result.servedBy || '',
+        status: result.ok ? 'success' : result.rateLimited ? 'rate-limited' : 'failed',
+        httpStatus: result.status || null,
+      }
+      await persistState()
 
       if (!result.ok) {
         failures.push(result)
-        console.error(`[failed] ${result.filePath}: ${result.error}`)
+        if (result.rateLimited) {
+          stopReason = result
+          const retryAt = result.nextRetryAt ? ` Next retry window: ${result.nextRetryAt}.` : ''
+          console.error(`[paused] ${result.filePath}: ${result.error}.${retryAt} Pending paths were saved.`)
+        } else {
+          console.error(`[failed] ${result.filePath}: ${result.error}`)
+        }
       }
 
       if (completed === filePaths.length || completed % 100 === 0) {
@@ -190,26 +404,44 @@ async function warmImages(filePaths) {
   }
 
   await Promise.all(Array.from({ length: workerCount }, () => worker()))
-  return failures.sort((left, right) => left.filePath.localeCompare(right.filePath))
+  await stateWrite
+  return {
+    completed,
+    failures: failures.sort((left, right) => left.filePath.localeCompare(right.filePath)),
+    stateFile,
+    stopReason,
+  }
 }
 
-async function writeSummary({ failures, filePaths }) {
+async function writeSummary({ completed, failures, filePaths, stateFile: summaryStateFile, stopReason }) {
   const summaryFile = process.env.GITHUB_STEP_SUMMARY
   if (!summaryFile) {
     return
   }
 
-  const succeeded = filePaths.length - failures.length
+  const completedCount = completed ?? filePaths.length
+  const succeeded = Math.max(0, completedCount - failures.length)
   const lines = [
     '## jsDelivr image cache warm-up',
     '',
     `- Mode: ${mode}`,
     `- Requested: ${filePaths.length}`,
+    `- Completed: ${completedCount}`,
     `- Succeeded: ${succeeded}`,
     `- Failed: ${failures.length}`,
     `- Concurrency: ${concurrency}`,
     `- Minimum request interval: ${minIntervalMs}ms`,
+    `- Rate-limit cooldowns: ${Math.ceil(rateLimitCooldownMs / 60_000)} then ${Math.ceil(rateLimitSecondCooldownMs / 60_000)} minute(s)`,
+    `- Rate-limit retries: ${rateLimitRetries}`,
   ]
+
+  if (summaryStateFile) {
+    lines.push(`- State file: \`${summaryStateFile}\``)
+  }
+
+  if (stopReason) {
+    lines.push(`- Paused on HTTP ${stopReason.status}; rerun with the failed-only mode.`)
+  }
 
   if (failures.length > 0) {
     lines.push('', '### Failed files', ...failures.map(({ error, filePath }) => `- \`${filePath}\` — ${error}`))
@@ -226,19 +458,25 @@ if (dryRun) {
   for (const filePath of filePaths) {
     console.log(`[dry-run] ${buildUrl(filePath)}`)
   }
-  await writeSummary({ failures: [], filePaths })
+  await writeSummary({ completed: filePaths.length, failures: [], filePaths })
   process.exit(0)
 }
 
 if (filePaths.length === 0) {
   console.log('[info] No image files need warming')
-  await writeSummary({ failures: [], filePaths })
+  await writeSummary({ completed: 0, failures: [], filePaths })
   process.exit(0)
 }
 
-const failures = await warmImages(filePaths)
-await writeSummary({ failures, filePaths })
+const result = await warmImages(filePaths)
+await writeSummary({
+  completed: result.completed,
+  failures: result.failures,
+  filePaths,
+  stateFile: result.stateFile,
+  stopReason: result.stopReason,
+})
 
-if (failures.length > 0) {
+if (result.failures.length > 0 || result.stopReason) {
   process.exitCode = 1
 }
