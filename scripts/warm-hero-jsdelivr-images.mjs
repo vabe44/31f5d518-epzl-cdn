@@ -12,7 +12,7 @@ const DEFAULT_INTERVAL_MS = 10_000
 const DEFAULT_ATTEMPTS = 5
 const DEFAULT_RATE_LIMIT_COOLDOWN_MINUTES = 3
 const DEFAULT_RATE_LIMIT_SECOND_COOLDOWN_MINUTES = 5
-const DEFAULT_RATE_LIMIT_RETRIES = 2
+const DEFAULT_RATE_LIMIT_RETRIES = null
 const TARGET_FOLDERS = [
   'avatar',
   'hero_cards/full/lb2',
@@ -40,7 +40,7 @@ Options:
                              First 403/429 cooldown (default: ${DEFAULT_RATE_LIMIT_COOLDOWN_MINUTES})
   --rate-limit-second-cooldown-minutes <n>
                              Second 403/429 cooldown (default: ${DEFAULT_RATE_LIMIT_SECOND_COOLDOWN_MINUTES})
-  --rate-limit-retries <n>   Cooldown retries after 403/429 (default: ${DEFAULT_RATE_LIMIT_RETRIES})
+  --rate-limit-retries <n>   Finite cooldown retries after 403/429; 0 means unlimited (default: unlimited)
   --stop-on-rate-limit       Save state and stop immediately on 403/429
   --ref <git-ref>            Git ref and jsDelivr version (default: ${DEFAULT_REF})
   --retry-failed-only        Retry only files not marked successful in the state file
@@ -133,7 +133,7 @@ function parseArguments(args) {
 
     if (argument === '--rate-limit-retries') {
       const result = readNonNegativeOption(args, index, argument)
-      options.rateLimitRetries = result.value
+      options.rateLimitRetries = result.value === 0 ? null : result.value
       index = result.nextIndex
       continue
     }
@@ -311,7 +311,7 @@ function runWarmer(filePaths, options) {
         WARM_MIN_INTERVAL_MS: String(options.intervalMs),
         WARM_RATE_LIMIT_COOLDOWN_MS: String(options.rateLimitCooldownMinutes * 60_000),
         WARM_RATE_LIMIT_SECOND_COOLDOWN_MS: String(options.rateLimitSecondCooldownMinutes * 60_000),
-        WARM_RATE_LIMIT_RETRIES: String(options.rateLimitRetries),
+        WARM_RATE_LIMIT_RETRIES: options.rateLimitRetries === null ? 'unlimited' : String(options.rateLimitRetries),
         WARM_STATE_FILE: options.stateFile,
         WARM_STOP_ON_RATE_LIMIT: options.stopOnRateLimit ? '1' : '0',
         WARM_MODE: `targeted-${options.ref}`,
@@ -383,7 +383,8 @@ try {
   console.log(`[info] Ref: ${options.ref}`)
   console.log(`[info] Selected ${selectedPaths.length} image(s) from ${TARGET_FOLDERS.length} target folders`)
   console.log(`[info] State file: ${options.stateFile}`)
-  console.log(`[info] Rate-limit policy: ${options.stopOnRateLimit ? 'stop immediately' : `wait ${options.rateLimitCooldownMinutes} then ${options.rateLimitSecondCooldownMinutes} minute(s), then retry ${options.rateLimitRetries} time(s)`}`)
+  const rateLimitRetryPolicy = options.rateLimitRetries === null ? 'retry indefinitely' : `retry ${options.rateLimitRetries} time(s)`
+  console.log(`[info] Rate-limit policy: ${options.stopOnRateLimit ? 'stop immediately' : `wait ${options.rateLimitCooldownMinutes} then ${options.rateLimitSecondCooldownMinutes} minute(s), then ${rateLimitRetryPolicy}`}`)
 
   if (options.retryFailedOnly) {
     console.log(`[info] Retry-failed-only selected ${unboundedSelectedCount} pending/failed image(s)`)

@@ -21,7 +21,7 @@ const DEFAULT_MAX_DELAY_MS = 30_000
 const DEFAULT_MIN_INTERVAL_MS = 10_000
 const DEFAULT_RATE_LIMIT_COOLDOWN_MS = 3 * 60_000
 const DEFAULT_RATE_LIMIT_SECOND_COOLDOWN_MS = 5 * 60_000
-const DEFAULT_RATE_LIMIT_RETRIES = 2
+const DEFAULT_RATE_LIMIT_RETRIES = Number.POSITIVE_INFINITY
 
 const repository = process.env.JSDELIVR_REPO || DEFAULT_REPOSITORY
 const version = process.env.JSDELIVR_VERSION || DEFAULT_VERSION
@@ -34,7 +34,7 @@ const maxDelayMs = readPositiveInteger('WARM_MAX_DELAY_MS', DEFAULT_MAX_DELAY_MS
 const minIntervalMs = readNonNegativeInteger('WARM_MIN_INTERVAL_MS', DEFAULT_MIN_INTERVAL_MS)
 const rateLimitCooldownMs = readNonNegativeInteger('WARM_RATE_LIMIT_COOLDOWN_MS', DEFAULT_RATE_LIMIT_COOLDOWN_MS)
 const rateLimitSecondCooldownMs = readNonNegativeInteger('WARM_RATE_LIMIT_SECOND_COOLDOWN_MS', DEFAULT_RATE_LIMIT_SECOND_COOLDOWN_MS)
-const rateLimitRetries = readNonNegativeInteger('WARM_RATE_LIMIT_RETRIES', DEFAULT_RATE_LIMIT_RETRIES)
+const rateLimitRetries = readRateLimitRetries()
 const dryRun = process.argv.includes('--dry-run') || process.env.WARM_DRY_RUN === '1'
 const mode = process.env.WARM_MODE || 'unknown'
 const stateFile = process.env.WARM_STATE_FILE || ''
@@ -49,6 +49,16 @@ function readPositiveInteger(name, fallback) {
 function readNonNegativeInteger(name, fallback) {
   const value = Number.parseInt(process.env[name] || '', 10)
   return Number.isInteger(value) && value >= 0 ? value : fallback
+}
+
+function readRateLimitRetries() {
+  const rawValue = (process.env.WARM_RATE_LIMIT_RETRIES || '').trim().toLowerCase()
+  if (!rawValue || rawValue === 'unlimited' || rawValue === '0') {
+    return DEFAULT_RATE_LIMIT_RETRIES
+  }
+
+  const value = Number.parseInt(rawValue, 10)
+  return Number.isInteger(value) && value > 0 ? value : DEFAULT_RATE_LIMIT_RETRIES
 }
 
 function normalizePath(value) {
@@ -264,7 +274,8 @@ async function warmWithRetries(filePath, stateEntry, onRateLimit) {
         const cooldownMs = Math.max(getRateLimitCooldownMs(nextCooldownLevel), error.retryAfterMs || 0)
         const nextRetryAt = new Date(Date.now() + cooldownMs).toISOString()
 
-        if (stopOnRateLimit || nextCooldownLevel > rateLimitRetries) {
+        const hasRateLimitRetryBudget = Number.isFinite(rateLimitRetries)
+        if (stopOnRateLimit || (hasRateLimitRetryBudget && nextCooldownLevel > rateLimitRetries)) {
           await onRateLimit({
             attempts: requestCount,
             cooldownLevel: nextCooldownLevel,
@@ -297,7 +308,8 @@ async function warmWithRetries(filePath, stateEntry, onRateLimit) {
           retryAfterMs: error.retryAfterMs,
           status: error.status,
         })
-        console.log(`[cooldown] ${filePath}: ${lastError}; waiting ${formatDuration(cooldownMs)} before retry ${rateLimitAttempt}/${rateLimitRetries}`)
+        const retryBudget = Number.isFinite(rateLimitRetries) ? `${rateLimitAttempt}/${rateLimitRetries}` : `${rateLimitAttempt}/unlimited`
+        console.log(`[cooldown] ${filePath}: ${lastError}; waiting ${formatDuration(cooldownMs)} before retry ${retryBudget}`)
         await sleepWithProgress(cooldownMs, `${filePath} rate-limit cooldown`)
         continue
       }
@@ -432,7 +444,7 @@ async function writeSummary({ completed, failures, filePaths, stateFile: summary
     `- Concurrency: ${concurrency}`,
     `- Minimum request interval: ${minIntervalMs}ms`,
     `- Rate-limit cooldowns: ${Math.ceil(rateLimitCooldownMs / 60_000)} then ${Math.ceil(rateLimitSecondCooldownMs / 60_000)} minute(s)`,
-    `- Rate-limit retries: ${rateLimitRetries}`,
+    `- Rate-limit retries: ${Number.isFinite(rateLimitRetries) ? rateLimitRetries : 'unlimited'}`,
   ]
 
   if (summaryStateFile) {
