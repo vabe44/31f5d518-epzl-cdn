@@ -1980,7 +1980,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_atlantis_2027_1_11",
+              "id": "lottery_season_atlantis_2026_12_31_0700",
               "productId": "lottery_season_atlantis",
               "startDate": "2026-12-31 07:00:00",
               "endDate": "2027-01-04 07:00:00",
@@ -1994,7 +1994,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_atlantis_2027_2_8",
+              "id": "lottery_season_atlantis_2027_01_24_0700",
               "productId": "lottery_season_atlantis",
               "startDate": "2027-01-24 07:00:00",
               "endDate": "2027-01-28 07:00:00",
@@ -2475,7 +2475,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_valhalla_2026_12_18",
+              "id": "lottery_season_valhalla_2026_12_11_0700",
               "productId": "lottery_season_valhalla",
               "startDate": "2026-12-11 07:00:00",
               "endDate": "2026-12-15 07:00:00",
@@ -2488,7 +2488,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_valhalla_2027_1_15",
+              "id": "lottery_season_valhalla_2027_01_04_0700",
               "productId": "lottery_season_valhalla",
               "startDate": "2027-01-04 07:00:00",
               "endDate": "2027-01-08 07:00:00",
@@ -2501,7 +2501,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_valhalla_2027_2_12",
+              "id": "lottery_season_valhalla_2027_01_28_0700",
               "productId": "lottery_season_valhalla",
               "startDate": "2027-01-28 07:00:00",
               "endDate": "2027-02-01 07:00:00",
@@ -2514,7 +2514,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_valhalla_2027_3_12",
+              "id": "lottery_season_valhalla_2027_02_21_0700",
               "productId": "lottery_season_valhalla",
               "startDate": "2027-02-21 07:00:00",
               "endDate": "2027-02-25 07:00:00",
@@ -2836,7 +2836,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_underwild_2026_12_15",
+              "id": "lottery_season_underwild_2026_12_15_0700",
               "productId": "lottery_season_underwild",
               "startDate": "2026-12-15 07:00:00",
               "endDate": "2026-12-19 07:00:00",
@@ -2849,7 +2849,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_underwild_2027_1_28",
+              "id": "lottery_season_underwild_2027_01_08_0700",
               "productId": "lottery_season_underwild",
               "startDate": "2027-01-08 07:00:00",
               "endDate": "2027-01-12 07:00:00",
@@ -2862,7 +2862,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_underwild_2027_2_25",
+              "id": "lottery_season_underwild_2027_02_01_0700",
               "productId": "lottery_season_underwild",
               "startDate": "2027-02-01 07:00:00",
               "endDate": "2027-02-05 07:00:00",
@@ -2875,7 +2875,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_underwild_2027_3_25",
+              "id": "lottery_season_underwild_2027_02_25_0700",
               "productId": "lottery_season_underwild",
               "startDate": "2027-02-25 07:00:00",
               "endDate": "2027-03-01 07:00:00",
@@ -3363,7 +3363,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_season5_2027_1_4",
+              "id": "lottery_season_season5_2026_12_19_0700",
               "productId": "lottery_season_season5",
               "startDate": "2026-12-19 07:00:00",
               "endDate": "2026-12-23 07:00:00",
@@ -3376,7 +3376,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_season5_2027_2_1",
+              "id": "lottery_season_season5_2027_01_12_0700",
               "productId": "lottery_season_season5",
               "startDate": "2027-01-12 07:00:00",
               "endDate": "2027-01-16 07:00:00",
@@ -3389,7 +3389,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_season5_2027_3_1",
+              "id": "lottery_season_season5_2027_02_05_0700",
               "productId": "lottery_season_season5",
               "startDate": "2027-02-05 07:00:00",
               "endDate": "2027-02-09 07:00:00",
@@ -3402,7 +3402,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_season5_2027_3_29",
+              "id": "lottery_season_season5_2027_03_01_0700",
               "productId": "lottery_season_season5",
               "startDate": "2027-03-01 07:00:00",
               "endDate": "2027-03-05 07:00:00",
@@ -3805,7 +3805,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales1_2026_12_23",
+              "id": "lottery_season_untold_tales1_2026_12_23_0700",
               "productId": "lottery_season_untold_tales1",
               "startDate": "2026-12-23 07:00:00",
               "endDate": "2026-12-27 07:00:00",
@@ -3817,7 +3817,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales1_2027_1_16",
+              "id": "lottery_season_untold_tales1_2027_01_16_0700",
               "productId": "lottery_season_untold_tales1",
               "startDate": "2027-01-16 07:00:00",
               "endDate": "2027-01-20 07:00:00",
@@ -3829,7 +3829,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales1_2027_2_9",
+              "id": "lottery_season_untold_tales1_2027_02_09_0700",
               "productId": "lottery_season_untold_tales1",
               "startDate": "2027-02-09 07:00:00",
               "endDate": "2027-02-13 07:00:00",
@@ -3841,7 +3841,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales1_2027_3_5",
+              "id": "lottery_season_untold_tales1_2027_03_05_0700",
               "productId": "lottery_season_untold_tales1",
               "startDate": "2027-03-05 07:00:00",
               "endDate": "2027-03-09 07:00:00",
@@ -3853,7 +3853,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales1_2027_3_29",
+              "id": "lottery_season_untold_tales1_2027_03_29_0700",
               "productId": "lottery_season_untold_tales1",
               "startDate": "2027-03-29 07:00:00",
               "endDate": "2027-04-02 07:00:00",
@@ -4290,7 +4290,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales2_2026_12_27",
+              "id": "lottery_season_untold_tales2_2026_12_27_0700",
               "productId": "lottery_season_untold_tales2",
               "startDate": "2026-12-27 07:00:00",
               "endDate": "2026-12-31 07:00:00",
@@ -4303,7 +4303,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales2_2027_1_20",
+              "id": "lottery_season_untold_tales2_2027_01_20_0700",
               "productId": "lottery_season_untold_tales2",
               "startDate": "2027-01-20 07:00:00",
               "endDate": "2027-01-24 07:00:00",
@@ -4316,7 +4316,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales2_2027_2_13",
+              "id": "lottery_season_untold_tales2_2027_02_13_0700",
               "productId": "lottery_season_untold_tales2",
               "startDate": "2027-02-13 07:00:00",
               "endDate": "2027-02-17 07:00:00",
@@ -4329,7 +4329,7 @@
             },
             {
               "lotteryProductType": "MapSeasonSummon",
-              "id": "lottery_season_untold_tales2_2027_3_9",
+              "id": "lottery_season_untold_tales2_2027_03_09_0700",
               "productId": "lottery_season_untold_tales2",
               "startDate": "2027-03-09 07:00:00",
               "endDate": "2027-03-13 07:00:00",
@@ -5052,7 +5052,7 @@
             },
             {
               "lotteryProductType": "Classic Costume Summon",
-              "id": "costume_summon_default_2026_11_16",
+              "id": "lottery_costume_default_2027_01_07_0700",
               "productId": "lottery_costume_default",
               "startDate": "2027-01-07 07:00:00",
               "endDate": "2027-01-11 07:00:00",
@@ -5082,7 +5082,7 @@
             },
             {
               "lotteryProductType": "Classic Costume Summon",
-              "id": "costume_summon_default_2026_12_11",
+              "id": "lottery_costume_default_2026_12_11_0700",
               "productId": "lottery_costume_default",
               "startDate": "2026-12-11 07:00:00",
               "endDate": "2026-12-15 07:00:00",
@@ -5097,7 +5097,7 @@
             },
             {
               "lotteryProductType": "Classic Costume Summon",
-              "id": "costume_summon_default_2027_1_11",
+              "id": "lottery_costume_default_2027_02_03_0700",
               "productId": "lottery_costume_default",
               "startDate": "2027-02-03 07:00:00",
               "endDate": "2027-02-07 07:00:00",
@@ -5112,14 +5112,14 @@
             },
             {
               "lotteryProductType": "Classic Costume Summon",
-              "id": "costume_summon_wardrobe2_2027_2_8",
+              "id": "lottery_costume_wardrobe2_2026_12_28_0700",
               "productId": "lottery_costume_wardrobe2",
               "startDate": "2026-12-28 07:00:00",
               "endDate": "2027-01-01 07:00:00",
               "overridden": true,
               "featuredCostumeItems": [
-                "forest_god_zeline_costume_cute",
-                "fire_god_natalya_costume_cute"
+                "dark_god_aeron_costume_cute",
+                "s3_heimdall_costume_cute"
               ],
               "questLines": [
                 "costume2_quest1"
@@ -5127,7 +5127,7 @@
             },
             {
               "lotteryProductType": "Classic Costume Summon",
-              "id": "costume_summon_wardrobe2_2027_2_12",
+              "id": "lottery_costume_default_2027_02_12_0700",
               "productId": "lottery_costume_default",
               "startDate": "2027-02-12 07:00:00",
               "endDate": "2027-02-16 07:00:00",
@@ -5142,7 +5142,7 @@
             },
             {
               "lotteryProductType": "Classic Costume Summon",
-              "id": "costume_summon_wardrobe2_2027_4_5",
+              "id": "lottery_costume_wardrobe2_2027_01_19_0700",
               "productId": "lottery_costume_wardrobe2",
               "startDate": "2027-01-19 07:00:00",
               "endDate": "2027-01-23 07:00:00",
@@ -5370,14 +5370,14 @@
             },
             {
               "lotteryProductType": "Legends Summon",
-              "id": "lottery_hotm_event_2026_12_21",
+              "id": "lottery_hotm_event_default_2026_12_22_0700",
               "productId": "lottery_hotm_event_default",
               "startDate": "2026-12-22 07:00:00",
               "endDate": "2026-12-26 07:00:00",
               "overridden": true,
               "featuredHeroes": [
-                "gridiron_beastmode_bob",
-                "gridiron_comeback_colton"
+                "gridiron_showtime_roy",
+                "holy_god_ranvir_costume_sunpriest"
               ],
               "questLines": [
                 "hotm_quest3"
@@ -5385,7 +5385,7 @@
             },
             {
               "lotteryProductType": "Legends Summon",
-              "id": "lottery_hotm_event_2027_1_14",
+              "id": "lottery_hotm_event_default_2027_01_14_0700",
               "productId": "lottery_hotm_event_default",
               "startDate": "2027-01-14 07:00:00",
               "endDate": "2027-01-18 07:00:00",
@@ -5508,7 +5508,7 @@
             },
             {
               "lotteryProductType": "Super Elemental Summon",
-              "id": "lottery_super_elemental_purple_2026_11_30",
+              "id": "lottery_super_elemental_purple_2026_12_08_0700",
               "productId": "lottery_super_elemental_purple",
               "startDate": "2026-12-07 07:00:00",
               "endDate": "2026-12-11 07:00:00",
@@ -5523,7 +5523,7 @@
             },
             {
               "lotteryProductType": "Super Elemental Summon",
-              "id": "lottery_super_elemental_yellow_2026_12_28",
+              "id": "lottery_super_elemental_yellow_2027_01_08_0700",
               "productId": "lottery_super_elemental_yellow",
               "startDate": "2027-01-08 07:00:00",
               "endDate": "2027-01-12 07:00:00",
@@ -5538,7 +5538,7 @@
             },
             {
               "lotteryProductType": "Super Elemental Summon",
-              "id": "lottery_super_elemental_green_2027_1_25",
+              "id": "lottery_super_elemental_green_2027_02_09_0700",
               "productId": "lottery_super_elemental_green",
               "startDate": "2027-02-09 07:00:00",
               "endDate": "2027-02-13 07:00:00",
@@ -5553,7 +5553,7 @@
             },
             {
               "lotteryProductType": "Super Elemental Summon",
-              "id": "lottery_super_elemental_blue_2026_12_28",
+              "id": "lottery_super_elemental_blue_2027_03_09_0700",
               "productId": "lottery_super_elemental_blue",
               "startDate": "2027-03-09 07:00:00",
               "endDate": "2027-03-13 07:00:00",
@@ -5568,7 +5568,7 @@
             },
             {
               "lotteryProductType": "Super Elemental Summon",
-              "id": "lottery_super_elemental_green_2026_10_5",
+              "id": "lottery_super_elemental_green_2027_04_09_0700",
               "productId": "lottery_super_elemental_green",
               "startDate": "2027-04-09 07:00:00",
               "endDate": "2027-04-13 07:00:00",
@@ -5669,7 +5669,7 @@
             },
             {
               "lotteryProductType": "Black Friday Summon",
-              "id": "lottery_black_2200",
+              "id": "lottery_black_default_2200_11_22_0700",
               "productId": "lottery_black_default",
               "startDate": "2200-11-22 07:00:00",
               "endDate": "2200-11-27 07:00:00",
@@ -6622,7 +6622,7 @@
             },
             {
               "lotteryProductType": "Covenant Summon",
-              "id": "lottery_covenant_2026_12_09",
+              "id": "lottery_covenant_default_2026_12_09_0700",
               "productId": "lottery_covenant_default",
               "startDate": "2026-12-09 07:00:00",
               "endDate": "2026-12-13 07:00:00",
@@ -6634,6 +6634,22 @@
                 "mahayoddha_agnivesh",
                 "castle_boar_deilwen",
                 "beauty_beast_glamiera"
+              ]
+            },
+            {
+              "lotteryProductType": "Covenant Summon",
+              "id": "lottery_covenant_default_2026_12_23_0700",
+              "productId": "lottery_covenant_default",
+              "startDate": "2026-12-23 07:00:00",
+              "endDate": "2026-12-27 07:00:00",
+              "overridden": true,
+              "featuredHeroes": [
+                "construct_magpyre",
+                "construct_nautica_costume_astronomer",
+                "construct_nepant",
+                "vegetable_taterian",
+                "mahayoddha_bhairavi_devi",
+                "beauty_beast_henriette"
               ]
             }
           ],
@@ -7365,6 +7381,20 @@
                 "champions_katzy",
                 "mahayoddha_bhairavi_devi"
               ]
+            },
+            {
+              "lotteryProductType": "Wilderness Summon",
+              "id": "lottery_wilderness_default_2026_12_27_0700",
+              "productId": "lottery_wilderness_default",
+              "startDate": "2026-12-27 07:00:00",
+              "endDate": "2026-12-31 07:00:00",
+              "overridden": true,
+              "featuredHeroes": [
+                "rodent_branchbrow",
+                "rodent_barleybelly",
+                "scoundrel_tofana",
+                "mahayoddha_bhagirathi"
+              ]
             }
           ],
           "scheduleNotification": true,
@@ -7421,6 +7451,20 @@
                 "magic_ulius_costume_buccaneer",
                 "mahayoddha_bonga",
                 "beowulf_wiglaf"
+              ]
+            },
+            {
+              "lotteryProductType": "Deluxe Instant Power",
+              "id": "lottery_deluxe_ascension_default_2026_12_26_0700",
+              "productId": "lottery_deluxe_ascension_default",
+              "startDate": "2026-12-26 07:00:00",
+              "endDate": "2026-12-28 07:00:00",
+              "overridden": true,
+              "featuredHeroes": [
+                "elemental_xandrella_costume_idol",
+                "elemental_zandria_costume_planet",
+                "astral_demon_turundh",
+                "mahayoddha_devyani"
               ]
             }
           ],
@@ -7928,7 +7972,7 @@
             },
             {
               "lotteryProductType": "Instant Power",
-              "id": "lottery_instantpower_2026_12_14",
+              "id": "lottery_ascension_default_2026_12_14_0700",
               "productId": "lottery_ascension_default",
               "startDate": "2026-12-14 07:00:00",
               "endDate": "2026-12-18 07:00:00",
@@ -7955,7 +7999,7 @@
           "lotteryEntries": [
             {
               "lotteryProductType": "Bazaar Summon",
-              "id": "lottery_mimic_2027_1_4",
+              "id": "lottery_mimic_default_2027_01_04_0700",
               "productId": "lottery_mimic_default",
               "startDate": "2027-01-04 07:00:00",
               "endDate": "2027-01-06 07:00:00",
@@ -7963,7 +8007,7 @@
             },
             {
               "lotteryProductType": "Bazaar Summon",
-              "id": "lottery_mimic_2027_1_11",
+              "id": "lottery_mimic_default_2027_01_11_0700",
               "productId": "lottery_mimic_default",
               "startDate": "2027-01-11 07:00:00",
               "endDate": "2027-01-13 07:00:00",
@@ -7971,7 +8015,7 @@
             },
             {
               "lotteryProductType": "Bazaar Summon",
-              "id": "lottery_mimic_2027_1_18",
+              "id": "lottery_mimic_default_2027_01_18_0700",
               "productId": "lottery_mimic_default",
               "startDate": "2027-01-18 07:00:00",
               "endDate": "2027-01-20 07:00:00",
@@ -7979,7 +8023,7 @@
             },
             {
               "lotteryProductType": "Bazaar Summon",
-              "id": "lottery_mimic_2027_1_25",
+              "id": "lottery_mimic_default_2027_01_25_0700",
               "productId": "lottery_mimic_default",
               "startDate": "2027-01-25 07:00:00",
               "endDate": "2027-01-27 07:00:00",
@@ -7987,7 +8031,7 @@
             },
             {
               "lotteryProductType": "Bazaar Summon",
-              "id": "lottery_mimic_2027_2_1",
+              "id": "lottery_mimic_default_2027_02_01_0700",
               "productId": "lottery_mimic_default",
               "startDate": "2027-02-01 07:00:00",
               "endDate": "2027-02-03 07:00:00",
@@ -8139,7 +8183,7 @@
             },
             {
               "lotteryProductType": "Bazaar Summon",
-              "id": "lottery_mimic_2026_12_19",
+              "id": "lottery_mimic_default_2026_12_19_0700",
               "productId": "lottery_mimic_default",
               "startDate": "2026-12-19 07:00:00",
               "endDate": "2026-12-23 07:00:00",
@@ -8160,7 +8204,7 @@
           "lotteryEntries": [
             {
               "lotteryProductType": "Goblin Summon",
-              "id": "lottery_goblin_2027_1_22",
+              "id": "lottery_goblin_default_2027_01_22_0700",
               "productId": "lottery_goblin_default",
               "startDate": "2027-01-22 07:00:00",
               "endDate": "2027-01-26 07:00:00",
@@ -8451,7 +8495,7 @@
             },
             {
               "lotteryProductType": "Goblin Summon",
-              "id": "lottery_goblin_2026_12_21",
+              "id": "lottery_goblin_default_2026_12_21_0700",
               "productId": "lottery_goblin_default",
               "startDate": "2026-12-21 07:00:00",
               "endDate": "2026-12-25 07:00:00",
@@ -8930,14 +8974,14 @@
             },
             {
               "lotteryProductType": "Astral Summon",
-              "id": "lottery_astralelves_2027_1_3",
+              "id": "lottery_astralelves_default_2027_01_02_0700",
               "productId": "lottery_astralelves_default",
               "startDate": "2027-01-02 07:00:00",
               "endDate": "2027-01-06 07:00:00",
               "overridden": true,
               "featuredHeroes": [
-                "astral_demon_zhakiturion",
-                "astral_demon_madarika"
+                "astral_demon_isharra",
+                "astral_demon_gremory"
               ],
               "questLines": [
                 "astralelves"
@@ -8945,7 +8989,7 @@
             },
             {
               "lotteryProductType": "Astral Summon",
-              "id": "lottery_astralelves_2027_1_27",
+              "id": "lottery_astralelves_default_2027_01_27_0700",
               "productId": "lottery_astralelves_default",
               "startDate": "2027-01-27 07:00:00",
               "endDate": "2027-01-31 07:00:00",
@@ -10431,7 +10475,7 @@
             },
             {
               "lotteryProductType": "Shadow Summon",
-              "id": "2026_12_15",
+              "id": "lottery_shadow_default_2026_12_15_0700",
               "productId": "lottery_shadow_default",
               "startDate": "2026-12-15 07:00:00",
               "endDate": "2026-12-19 07:00:00",
@@ -10517,7 +10561,7 @@
             },
             {
               "lotteryProductType": "3 Kingdoms Summon",
-              "id": "mercenary_war_5_1_2027",
+              "id": "lottery_mercenary_war_default_2026_12_12_0700",
               "productId": "lottery_mercenary_war_default",
               "startDate": "2026-12-12 07:00:00",
               "endDate": "2026-12-17 07:00:00",
@@ -10530,7 +10574,7 @@
             },
             {
               "lotteryProductType": "3 Kingdoms Summon",
-              "id": "mercenary_war_2_3_2027",
+              "id": "lottery_mercenary_war_default_2027_01_16_0700",
               "productId": "lottery_mercenary_war_default",
               "startDate": "2027-01-16 07:00:00",
               "endDate": "2027-01-21 07:00:00",
@@ -10702,7 +10746,7 @@
             },
             {
               "lotteryProductType": "Temple Summon",
-              "id": "lottery_temple_2026_12_6",
+              "id": "lottery_temple_default_2026_12_17_0700",
               "productId": "lottery_temple_default",
               "startDate": "2026-12-17 07:00:00",
               "endDate": "2026-12-21 07:00:00",
@@ -10717,7 +10761,7 @@
             },
             {
               "lotteryProductType": "Temple Summon",
-              "id": "lottery_temple_2027_1_3",
+              "id": "lottery_temple_default_2027_01_12_0700",
               "productId": "lottery_temple_default",
               "startDate": "2027-01-12 07:00:00",
               "endDate": "2027-01-16 07:00:00",
@@ -10732,7 +10776,7 @@
             },
             {
               "lotteryProductType": "Temple Summon",
-              "id": "lottery_temple_2027_2_7",
+              "id": "lottery_temple_default_2027_02_15_0700",
               "productId": "lottery_temple_default",
               "startDate": "2027-02-15 07:00:00",
               "endDate": "2027-02-19 07:00:00",
@@ -12129,6 +12173,104 @@
                 "shadow_cthuwu",
                 "s2_fiji_mermaid_costume_hunter"
               ]
+            },
+            {
+              "lotteryProductType": "Titan Hunter Summon",
+              "id": "lottery_titan_hunter_default_2026_12_24_0700",
+              "productId": "lottery_titan_hunter_default",
+              "startDate": "2026-12-24 07:00:00",
+              "endDate": "2026-12-28 07:00:00",
+              "overridden": true,
+              "featuredHeroes": [
+                "titan_hunter_maar",
+                "titan_hunter_juniper"
+              ],
+              "includedHeroes": [
+                "faun_isidore",
+                "s4_phileas_fogg_costume_engineer",
+                "ice_god_athena_costume_wargoddess",
+                "easter_jasper_costume_fisherman",
+                "goblin_darkfeather",
+                "tales1_gestalt_costume_pearls",
+                "ballerina_daroga",
+                "ice_god_perseus_costume_frozen",
+                "guardian_elephant",
+                "elemental_gastille",
+                "elemental_ash",
+                "ballerina_armand",
+                "goblin_grimsteel",
+                "astral_dwarf_haumri",
+                "elemental_farrah",
+                "s2_rugged_fisherman_costume_sake_master",
+                "castle_raven_franz",
+                "s3_jott",
+                "guardian_jackal_assassin_costume_bones",
+                "tales1_sharkhai_costume_butcher",
+                "kingdom_sun_shangxiang",
+                "s3_almur_costume_lord",
+                "tales2_dain",
+                "monster_hunter_bogart",
+                "magic_sergei",
+                "tales1_bagreg_costume_scout",
+                "astral_dwarf_chires",
+                "s3_nordri_costume_explorer",
+                "beachparty_dolrak",
+                "knights_treevil",
+                "christmas_buster",
+                "bard_zarel",
+                "ballerina_swan_maiden",
+                "shadow_cthuwu",
+                "s2_fiji_mermaid_costume_hunter"
+              ]
+            },
+            {
+              "lotteryProductType": "Titan Hunter Summon",
+              "id": "lottery_titan_hunter_default_2027_01_01_0700",
+              "productId": "lottery_titan_hunter_default",
+              "startDate": "2027-01-01 07:00:00",
+              "endDate": "2027-01-05 07:00:00",
+              "overridden": true,
+              "featuredHeroes": [
+                "titan_hunter_crag",
+                "titan_hunter_ingrith"
+              ],
+              "includedHeroes": [
+                "faun_isidore",
+                "s4_phileas_fogg_costume_engineer",
+                "ice_god_athena_costume_wargoddess",
+                "easter_jasper_costume_fisherman",
+                "goblin_darkfeather",
+                "tales1_gestalt_costume_pearls",
+                "ballerina_daroga",
+                "ice_god_perseus_costume_frozen",
+                "guardian_elephant",
+                "elemental_gastille",
+                "elemental_ash",
+                "ballerina_armand",
+                "goblin_grimsteel",
+                "astral_dwarf_haumri",
+                "elemental_farrah",
+                "s2_rugged_fisherman_costume_sake_master",
+                "castle_raven_franz",
+                "s3_jott",
+                "guardian_jackal_assassin_costume_bones",
+                "tales1_sharkhai_costume_butcher",
+                "kingdom_sun_shangxiang",
+                "s3_almur_costume_lord",
+                "tales2_dain",
+                "monster_hunter_bogart",
+                "magic_sergei",
+                "tales1_bagreg_costume_scout",
+                "astral_dwarf_chires",
+                "s3_nordri_costume_explorer",
+                "beachparty_dolrak",
+                "knights_treevil",
+                "christmas_buster",
+                "bard_zarel",
+                "ballerina_swan_maiden",
+                "shadow_cthuwu",
+                "s2_fiji_mermaid_costume_hunter"
+              ]
             }
           ],
           "scheduleNotification": true
@@ -12198,7 +12340,7 @@
             },
             {
               "lotteryProductType": "Thunderbolt Summon",
-              "id": "lottery_thunderbolt_2026_12_17",
+              "id": "lottery_thunderbolt_default_2026_12_18_0700",
               "productId": "lottery_thunderbolt_default",
               "startDate": "2026-12-18 07:00:00",
               "endDate": "2026-12-23 07:00:00",
@@ -12586,7 +12728,7 @@
           },
           {
             "lotteryProductType": "Tower Summon",
-            "id": "lottery_tower_ninja_25_12_2026",
+            "id": "lottery_tower_ninja_default_2026_12_25_0700",
             "productId": "lottery_tower_ninja_default",
             "startDate": "2026-12-25 07:00:00",
             "endDate": "2026-12-30 07:00:00",
@@ -12594,14 +12736,14 @@
               "ninja"
             ],
             "featuredCharacters": [
-              "ninja_azurite",
-              "ninja_ekanite",
-              "ninja_garnet_costume_flame"
+              "ronin_mori_hyouei",
+              "ninja_mica_costume_oni",
+              "ninja_onyx_costume_corrupted"
             ]
           },
           {
             "lotteryProductType": "Tower Summon",
-            "id": "lottery_tower_ninja_26_1_2027",
+            "id": "lottery_tower_ninja_default_2027_01_26_0700",
             "productId": "lottery_tower_ninja_default",
             "startDate": "2027-01-26 07:00:00",
             "endDate": "2027-01-31 07:00:00",
@@ -12861,7 +13003,7 @@
           },
           {
             "lotteryProductType": "Monster Island Summon",
-            "id": "MonsterIsland1_27_12_2026",
+            "id": "lottery_monster_island_default_2027_01_07_0700",
             "productId": "lottery_monster_island_default",
             "startDate": "2027-01-07 07:00:00",
             "endDate": "2027-01-11 07:00:00",
@@ -12889,7 +13031,73 @@
         "lotteryEntries": [
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup279",
+            "id": "lottery_pickup_default_2026_12_23_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-23 07:00:00",
+            "endDate": "2026-12-24 07:00:00",
+            "featuredHeroes": [
+              "beowulf_beowulf",
+              "slime_sludgus"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_24_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-24 07:00:00",
+            "endDate": "2026-12-25 07:00:00",
+            "featuredHeroes": [
+              "kalevala_suomuhauki",
+              "shadow_salvatore"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_25_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-25 07:00:00",
+            "endDate": "2026-12-26 07:00:00",
+            "featuredHeroes": [
+              "faun_gideon",
+              "monster_hunter_thura"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_26_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-26 07:00:00",
+            "endDate": "2026-12-27 07:00:00",
+            "featuredHeroes": [
+              "shadow_rosanna",
+              "moth_pepperbleu"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_27_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-27 07:00:00",
+            "endDate": "2026-12-28 07:00:00",
+            "featuredHeroes": [
+              "garrison_archibald",
+              "bard_bhaltair"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_28_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-28 07:00:00",
+            "endDate": "2026-12-29 07:00:00",
+            "featuredHeroes": [
+              "slayer_caitlin_costume_crusader",
+              "villain_dark_lord_costume_astronomer"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_15_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-15 07:00:00",
             "endDate": "2026-12-16 07:00:00",
@@ -12900,7 +13108,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup280",
+            "id": "lottery_pickup_default_2026_12_16_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-16 07:00:00",
             "endDate": "2026-12-17 07:00:00",
@@ -12911,7 +13119,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup281",
+            "id": "lottery_pickup_default_2026_12_17_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-17 07:00:00",
             "endDate": "2026-12-18 07:00:00",
@@ -12922,7 +13130,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup282",
+            "id": "lottery_pickup_default_2026_12_18_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-18 07:00:00",
             "endDate": "2026-12-19 07:00:00",
@@ -12933,7 +13141,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup283",
+            "id": "lottery_pickup_default_2026_12_19_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-19 07:00:00",
             "endDate": "2026-12-20 07:00:00",
@@ -12944,7 +13152,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup284",
+            "id": "lottery_pickup_default_2026_12_20_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-20 07:00:00",
             "endDate": "2026-12-21 07:00:00",
@@ -12955,7 +13163,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup285",
+            "id": "lottery_pickup_default_2026_12_21_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-21 07:00:00",
             "endDate": "2026-12-22 07:00:00",
@@ -12966,7 +13174,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup278",
+            "id": "lottery_pickup_default_2026_12_14_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-14 07:00:00",
             "endDate": "2026-12-15 07:00:00",
@@ -17201,7 +17409,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup272",
+            "id": "lottery_pickup_default_2026_12_08_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-08 07:00:00",
             "endDate": "2026-12-09 07:00:00",
@@ -17212,7 +17420,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup273",
+            "id": "lottery_pickup_default_2026_12_09_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-09 07:00:00",
             "endDate": "2026-12-10 07:00:00",
@@ -17223,7 +17431,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup274",
+            "id": "lottery_pickup_default_2026_12_10_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-10 07:00:00",
             "endDate": "2026-12-11 07:00:00",
@@ -17234,7 +17442,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup275",
+            "id": "lottery_pickup_default_2026_12_11_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-11 07:00:00",
             "endDate": "2026-12-12 07:00:00",
@@ -17245,7 +17453,7 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup276",
+            "id": "lottery_pickup_default_2026_12_12_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-12 07:00:00",
             "endDate": "2026-12-13 07:00:00",
@@ -17256,13 +17464,101 @@
           },
           {
             "lotteryProductType": "Pick Up Summon",
-            "id": "pickup277",
+            "id": "lottery_pickup_default_2026_12_13_0700",
             "productId": "lottery_pickup_default",
             "startDate": "2026-12-13 07:00:00",
             "endDate": "2026-12-14 07:00:00",
             "featuredHeroes": [
               "bard_balafon",
               "easter_sadie"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_22_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-22 07:00:00",
+            "endDate": "2026-12-23 07:00:00",
+            "featuredHeroes": [
+              "shadow_hunter",
+              "shadow_rashan"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_29_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-29 07:00:00",
+            "endDate": "2026-12-30 07:00:00",
+            "featuredHeroes": [
+              "construct_glacivolt",
+              "tales1_domiventus_costume_supreme"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_30_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-30 07:00:00",
+            "endDate": "2026-12-31 07:00:00",
+            "featuredHeroes": [
+              "slime_gooric",
+              "shadow_hysteria"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2026_12_31_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2026-12-31 07:00:00",
+            "endDate": "2027-01-01 07:00:00",
+            "featuredHeroes": [
+              "beachparty_serena",
+              "magic_carpet_elyssa"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2027_01_01_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2027-01-01 07:00:00",
+            "endDate": "2027-01-02 07:00:00",
+            "featuredHeroes": [
+              "fleur_guillemette",
+              "astral_dwarf_lemniss"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2027_01_02_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2027-01-02 07:00:00",
+            "endDate": "2027-01-03 07:00:00",
+            "featuredHeroes": [
+              "faun_isidore",
+              "bard_bonzo"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2027_01_03_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2027-01-03 07:00:00",
+            "endDate": "2027-01-04 07:00:00",
+            "featuredHeroes": [
+              "s5_bennu_costume_heron",
+              "s5_khafre_costume_aquatic"
+            ]
+          },
+          {
+            "lotteryProductType": "Pick Up Summon",
+            "id": "lottery_pickup_default_2027_01_04_0700",
+            "productId": "lottery_pickup_default",
+            "startDate": "2027-01-04 07:00:00",
+            "endDate": "2027-01-05 07:00:00",
+            "featuredHeroes": [
+              "magic_becky_costume_gothic",
+              "shadow_gwendoline"
             ]
           }
         ]
@@ -17959,7 +18255,7 @@
           },
           {
             "lotteryProductType": "Hero League Summon",
-            "id": "league_16_11_2026_cooldown_3",
+            "id": "lottery_league_default_2026_12_13_0700",
             "productId": "lottery_league_default",
             "startDate": "2026-12-13 07:00:00",
             "endDate": "2026-12-14 07:00:00",
@@ -18022,7 +18318,7 @@
           },
           {
             "lotteryProductType": "Hero League Summon",
-            "id": "league_1_1_2050_registration",
+            "id": "lottery_league_default_2050_01_01_0700",
             "productId": "lottery_league_default",
             "startDate": "2050-01-01 07:00:00",
             "endDate": "2050-01-08 07:00:00",
@@ -23497,21 +23793,21 @@
           "summonId": "lottery_mimic_default",
           "amountOfSelectableFeaturedSlots": 3,
           "entitiesToChooseFrom": [
+            "mimic_aether_blue",
+            "mimic_aether_green",
+            "mimic_aether_purple",
+            "mimic_aether_red",
+            "mimic_aether_yellow",
             "mimic_iron_blue",
             "mimic_iron_green",
             "mimic_iron_purple",
             "mimic_iron_red",
             "mimic_iron_yellow",
-            "mimic_emblem_blue",
-            "mimic_emblem_green",
-            "mimic_emblem_purple",
-            "mimic_emblem_red",
-            "mimic_emblem_yellow",
-            "mimic_training_hero_blue",
-            "mimic_training_hero_green",
-            "mimic_training_hero_purple",
-            "mimic_training_hero_red",
-            "mimic_training_hero_yellow"
+            "mimic_food_blue",
+            "mimic_food_green",
+            "mimic_food_purple",
+            "mimic_food_red",
+            "mimic_food_yellow"
           ]
         }
       ]

@@ -36,9 +36,9 @@
               "id": "TowerNinja",
               "type": "Tower",
               "featuredCharacters": [
-                "ninja_azurite",
-                "ninja_ekanite",
-                "ninja_garnet_costume_flame"
+                "ronin_mori_hyouei",
+                "ninja_mica_costume_oni",
+                "ninja_onyx_costume_corrupted"
               ],
               "startTime": "2026-12-25 07:00:00",
               "endTime": "2026-12-30 07:00:00"
