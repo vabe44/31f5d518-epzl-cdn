@@ -31,7 +31,7 @@
           "id": "lottery_temple_default",
           "gemPrice": 400,
           "amount": 1,
-          "uiPriority": 237,
+          "uiPriority": 251,
           "associatedEvent": "Temple"
         },
         {
@@ -636,7 +636,7 @@
           "id": "lottery_wilderness_default",
           "gemPrice": 400,
           "amount": 1,
-          "uiPriority": 238,
+          "uiPriority": 260,
           "associatedEvent": "WildernessSummon"
         },
         {
@@ -665,7 +665,7 @@
           "id": "lottery_hotm_event_default",
           "gemPrice": 400,
           "amount": 1,
-          "uiPriority": 240,
+          "uiPriority": 262,
           "associatedEvent": "HeroesOfTheMonthEvent"
         },
         {
@@ -731,7 +731,7 @@
           "id": "lottery_thunderbolt_default",
           "gemPrice": 450,
           "amount": 1,
-          "uiPriority": 200,
+          "uiPriority": 259,
           "associatedEvent": "ThunderboltSummon"
         },
         {
@@ -861,7 +861,7 @@
           "id": "lottery_mercenary_war_default",
           "gemPrice": 350,
           "amount": 1,
-          "uiPriority": 232,
+          "uiPriority": 253,
           "associatedEvent": "KingdomWar"
         },
         {
@@ -1044,7 +1044,6 @@
           "uiPriority": 137,
           "featuredHeroes": [
             "fortune_mei_lin",
-            "fortune_bo_qin",
             "fortune_yan_qing"
           ],
           "includedHeroes": [
@@ -1404,7 +1403,7 @@
           "id": "lottery_goblin_default",
           "gemPrice": 400,
           "amount": 1,
-          "uiPriority": 239,
+          "uiPriority": 261,
           "associatedEvent": "Goblin"
         },
         {
@@ -7384,14 +7383,28 @@
             },
             {
               "lotteryProductType": "Wilderness Summon",
+              "id": "lottery_wilderness_default_2026_12_20_0700",
+              "productId": "lottery_wilderness_default",
+              "startDate": "2026-12-20 07:00:00",
+              "endDate": "2026-12-23 07:00:00",
+              "overridden": true,
+              "featuredHeroes": [
+                "rodent_branchbrow",
+                "construct_dancrag",
+                "wild_cat_tyrix",
+                "vegetable_pyaza"
+              ]
+            },
+            {
+              "lotteryProductType": "Wilderness Summon",
               "id": "lottery_wilderness_default_2026_12_27_0700",
               "productId": "lottery_wilderness_default",
               "startDate": "2026-12-27 07:00:00",
               "endDate": "2026-12-31 07:00:00",
               "overridden": true,
               "featuredHeroes": [
-                "rodent_branchbrow",
                 "rodent_barleybelly",
+                "rodent_branchbrow",
                 "scoundrel_tofana",
                 "mahayoddha_bhagirathi"
               ]
@@ -19885,13 +19898,13 @@
             },
             {
               "index": 2,
-              "weight": 19,
+              "weight": 21,
               "rarity": 5,
               "includedCostume": "NonExclusive"
             },
             {
               "index": 3,
-              "weight": 6,
+              "weight": 4,
               "rarity": 5,
               "includedCostume": "NonExclusive",
               "isFeatured": true
