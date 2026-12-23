@@ -3149,7 +3149,7 @@
             "effects": [
                 "Deals 230% damage to the target and 120% damage to nearby enemies.",
                 "Dispels 1 buff from the target. (The latest buffs are dispelled first.)",
-                "After 1 turn the target gets Paralyzed for 2 turns. (Paralyzed enemies can't attack or gain mana and receive +50% increased damage. Once Paralyzed, the effect can't be cleansed. Bosses, Titans and Mythic Titans are not affected by this status effect.)"
+                "After 1 turn the target gets Paralyzed for 2 turns. (Paralyzed enemies can't attack or gain mana and receive +50% increased damage. Once Paralyzed, the effect can't be cleansed. A Paralyzed character's Shielded status is bypassed. Bosses, Titans and Mythic Titans are not affected by this status effect.)"
             ],
             "passiveSkills": null,
             "passives": [],
@@ -3730,7 +3730,7 @@
             "effects": [
                 "This Special Skill never misses its targets.",
                 "Deals 340% damage to the target.",
-                "After 1 turn the target gets Paralyzed for 2 turns. (Paralyzed enemies can't attack or gain mana and receive +50% increased damage. Once Paralyzed, the effect can't be cleansed. Bosses, Titans and Mythic Titans are not affected by this status effect.)"
+                "After 1 turn the target gets Paralyzed for 2 turns. (Paralyzed enemies can't attack or gain mana and receive +50% increased damage. Once Paralyzed, the effect can't be cleansed. A Paralyzed character's Shielded status is bypassed. Bosses, Titans and Mythic Titans are not affected by this status effect.)"
             ],
             "passiveSkills": null,
             "passives": [],
